@@ -13,12 +13,10 @@ return new class extends Migration
             $table->foreignId('session_id')->constrained('ai_chat_sessions')->cascadeOnDelete();
             $table->enum('sender_type', ['user', 'ai']);
             $table->text('message');
-            $table->timestamp('sent_at')->nullable();
-            $table->string('attachment_url')->nullable();
+            $table->timestamp('sent_at')->useCurrent();
             $table->timestamps();
 
             $table->index('session_id');
-            $table->index('sender_type');
         });
     }
 

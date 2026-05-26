@@ -12,16 +12,15 @@ class SubscriptionPlan extends Model
 
     protected $fillable = [
         'name',
-        'monthly_price',
-        'yearly_price',
-        'features',
+        'price',
+        'duration_days',
+        'description',
         'is_active',
     ];
 
     protected $casts = [
-        'monthly_price' => 'decimal:2',
-        'yearly_price' => 'decimal:2',
-        'features' => 'array',
+        'price' => 'decimal:2',
+        'duration_days' => 'integer',
         'is_active' => 'boolean',
     ];
 

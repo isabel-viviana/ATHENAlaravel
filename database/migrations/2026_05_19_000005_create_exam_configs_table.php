@@ -11,10 +11,8 @@ return new class extends Migration
         Schema::create('exam_configs', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->enum('exam_type', ['quick', 'full', 'custom', 'practice']);
-            $table->enum('difficulty', ['easy', 'medium', 'hard', 'mixed']);
-            $table->integer('extra_time')->default(0);
-            $table->boolean('adaptive_enabled')->default(false);
+            $table->enum('exam_type', ['quick', 'full', 'practice']);
+            $table->enum('difficulty', ['easy', 'medium', 'hard']);
             $table->timestamps();
 
             $table->index('user_id');

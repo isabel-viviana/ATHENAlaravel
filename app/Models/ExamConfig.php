@@ -18,7 +18,6 @@ class ExamConfig extends Model
     public const TYPES = [
         'quick',
         'full',
-        'custom',
         'practice',
     ];
 
@@ -26,20 +25,15 @@ class ExamConfig extends Model
         'easy',
         'medium',
         'hard',
-        'mixed',
     ];
 
     protected $fillable = [
         'user_id',
         'exam_type',
         'difficulty',
-        'extra_time',
-        'adaptive_enabled',
     ];
 
     protected $casts = [
-        'extra_time' => 'integer',
-        'adaptive_enabled' => 'boolean',
         'exam_type' => 'string',
         'difficulty' => 'string',
     ];

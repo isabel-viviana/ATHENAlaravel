@@ -13,11 +13,9 @@ class AiChatSession extends Model
 
     protected $fillable = [
         'user_id',
-        'session_uuid',
-        'topic',
+        'title',
         'started_at',
         'ended_at',
-        'title',
     ];
 
     public function user(): BelongsTo

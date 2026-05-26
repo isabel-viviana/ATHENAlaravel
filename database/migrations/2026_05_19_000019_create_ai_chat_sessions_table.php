@@ -11,15 +11,12 @@ return new class extends Migration
         Schema::create('ai_chat_sessions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->uuid('session_uuid')->unique();
-            $table->string('topic');
-            $table->timestamp('started_at')->nullable();
-            $table->timestamp('ended_at')->nullable();
             $table->string('title')->nullable();
+            $table->timestamp('started_at')->useCurrent();
+            $table->timestamp('ended_at')->nullable();
             $table->timestamps();
 
             $table->index('user_id');
-            $table->index('session_uuid');
         });
     }
 

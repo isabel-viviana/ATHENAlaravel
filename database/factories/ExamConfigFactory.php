@@ -17,10 +17,8 @@ class ExamConfigFactory extends Factory
     {
         return [
             'user_id' => User::factory(),
-            'exam_type' => fake()->randomElement(['quick', 'full', 'custom', 'practice']),
-            'difficulty' => fake()->randomElement(['easy', 'medium', 'hard', 'mixed']),
-            'extra_time' => fake()->numberBetween(0, 30),
-            'adaptive_enabled' => fake()->boolean(30),
+            'exam_type' => fake()->randomElement(['quick', 'full', 'practice']),
+            'difficulty' => fake()->randomElement(['easy', 'medium', 'hard']),
         ];
     }
 }

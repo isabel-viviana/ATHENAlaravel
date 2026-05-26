@@ -17,7 +17,7 @@ class AiChatMessageFactory extends Factory
     {
         return [
             'session_id' => AiChatSession::factory(),
-            'sender_type' => fake()->randomElement(AiChatMessage::SENDER_TYPES),
+            'sender_type' => fake()->randomElement(['user', 'ai']),
             'message' => fake()->paragraph(2),
             'sent_at' => fake()->dateTimeBetween('-14 days', 'now'),
         ];

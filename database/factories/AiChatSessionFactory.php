@@ -17,8 +17,7 @@ class AiChatSessionFactory extends Factory
     {
         return [
             'user_id' => User::factory(),
-            'session_uuid' => fake()->uuid(),
-            'topic' => fake()->sentence(3),
+            'title' => fake()->sentence(3),
             'started_at' => fake()->dateTimeBetween('-14 days', 'now'),
             'ended_at' => fake()->optional()->dateTimeBetween('-7 days', 'now'),
         ];

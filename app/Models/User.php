@@ -7,23 +7,19 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Models\ExamConfig;
 use App\Models\ExamAttempt;
 use App\Models\UserTopicPerformance;
 use App\Models\UserAchievement;
 use App\Models\Notification;
-use App\Models\Purchase;
-use App\Models\Inventory;
 use App\Models\Subscription;
-use App\Models\PaymentTransaction;
 use App\Models\AiChatSession;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasFactory, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -96,24 +92,9 @@ class User extends Authenticatable
         return $this->hasMany(Notification::class);
     }
 
-    public function purchases(): HasMany
-    {
-        return $this->hasMany(Purchase::class);
-    }
-
-    public function inventories(): HasMany
-    {
-        return $this->hasMany(Inventory::class);
-    }
-
     public function subscriptions(): HasMany
     {
         return $this->hasMany(Subscription::class);
-    }
-
-    public function paymentTransactions(): HasMany
-    {
-        return $this->hasMany(PaymentTransaction::class);
     }
 
     public function aiChatSessions(): HasMany

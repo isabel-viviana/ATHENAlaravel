@@ -10,10 +10,10 @@ return new class extends Migration
     {
         Schema::create('subscription_plans', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->decimal('monthly_price', 10, 2)->unsigned()->default(0);
-            $table->decimal('yearly_price', 10, 2)->unsigned()->default(0);
-            $table->jsonb('features');
+            $table->string('name')->unique();
+            $table->decimal('price', 8, 2)->unsigned()->default(0);
+            $table->unsignedInteger('duration_days')->default(30);
+            $table->text('description')->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
 

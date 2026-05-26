@@ -20,7 +20,6 @@ class AiChatMessage extends Model
         'sender_type',
         'message',
         'sent_at',
-        'attachment_url',
     ];
 
     protected $casts = [
